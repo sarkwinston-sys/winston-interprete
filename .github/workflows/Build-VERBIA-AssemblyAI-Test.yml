@@ -1,0 +1,41 @@
+name: Build VERBIA AssemblyAI Test APK
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v5
+
+      - name: Extract AssemblyAI project
+        run: unzip -o VERBIA_ASSEMBLYAI_TEST_SOURCE.zip -d .
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle 8.9
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Build AssemblyAI APK
+        run: gradle --no-daemon -p WinstonInterpreter assembleDebug
+
+      - name: Upload AssemblyAI APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: VERBIA-AssemblyAI-Test
+          path: WinstonInterpreter/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
+
+      
