@@ -14,7 +14,7 @@ jobs:
         uses: actions/checkout@v5
 
       - name: Extract AssemblyAI project
-        run: unzip -o VERBIA_ASSEMBLYAI_TEST_SOURCE.zip -d .
+        run: unzip -o VERBIA_ASSEMBLYAI_UI_UPDATE.zip -d .
 
       - name: Set up Java 17
         uses: actions/setup-java@v4
